@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            width: 350px;
+            border-radius: 12px;
+            box-shadow: 0 15px 25px rgba(0,0,0,0.25);
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: #667eea;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 15px;
+            background: #667eea;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #5a67d8;
+        }
+
+        .toggle {
+            font-size: 12px;
+            cursor: pointer;
+            color: #555;
+            float: right;
+            margin-top: -30px;
+            margin-right: 10px;
+        }
+
+        .link {
+            margin-top: 15px;
+            display: block;
+            text-decoration: none;
+            color: #667eea;
+            font-size: 14px;
+        }
+
+        .msg {
+            color: red;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>Welcome Back</h2>
+
+    <form action="login" method="post" onsubmit="return validate()">
+        <input type="text" name="username" id="username" placeholder="Enter Username">
+        <input type="password" name="password" id="password" placeholder="Enter Password">
+        <span class="toggle" onclick="togglePassword()">Show</span>
+
+        <button type="submit">Login</button>
+        <div class="msg" id="errorMsg"></div>
+    </form>
+
+    <a class="link" href="register.html">New user? Register</a>
+</div>
+
+<script>
+    function togglePassword() {
+        var pwd = document.getElementById("password");
+        pwd.type = pwd.type === "password" ? "text" : "password";
+    }
+
+    function validate() {
+        var user = document.getElementById("username").value;
+        var pass = document.getElementById("password").value;
+
+        if (user === "" || pass === "") {
+            document.getElementById("errorMsg").innerHTML =
+                "⚠ Please enter username and password";
+            return false;
+        }
+
+        return true;
+    }
+</script>
+
+</body>
+</html>
